@@ -28,6 +28,17 @@ body {
 }
 
 .game-over[hidden] { display: none; }
+.setup { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; padding: 24px; background: rgba(10, 19, 15, .78); }
+.setup[hidden] { display: none; }
+.setup-board { width: min(100%, 390px); padding: 30px 28px 34px; border: 4px solid #f3bd56; border-radius: 28px; background: #20362c; box-shadow: 0 12px 0 #102019, inset 0 2px 0 #557b5d; text-align: center; }
+.setup h2 { margin: 0 0 22px; font-size: 2.25rem; line-height: 1; }
+.setup fieldset { display: grid; gap: 9px; margin: 0; padding: 0; border: 0; text-align: left; }
+.setup legend, .round-select { color: #f3bd56; font-size: 1.1rem; font-weight: 700; }
+.setup fieldset label { padding: 8px 12px; border: 2px solid #3f664c; border-radius: 12px; cursor: pointer; }
+.setup input { accent-color: #f3bd56; }
+.round-select { display: block; margin-top: 20px; text-align: left; }
+.round-select select { display: block; width: 100%; margin-top: 6px; padding: 9px 12px; border: 2px solid #3f664c; border-radius: 10px; color: #fff8df; background: #17251f; font: inherit; }
+.start-game { margin-top: 22px; }
 
 .game-over-board {
   width: min(100%, 390px);
@@ -99,6 +110,8 @@ h1 { margin: 0; color: #fff8df; font-size: clamp(2.7rem, 8vw, 4.5rem); line-heig
 .score-value small { font-size: 1rem; margin-left: 2px; }
 .timer-card { border-color: #df7860; }
 .timer-card .score-label { color: #df7860; }
+.round-card { border-color: #8dc6a0; }
+.round-card .score-label { color: #8dc6a0; }
 
 .board {
   display: grid;

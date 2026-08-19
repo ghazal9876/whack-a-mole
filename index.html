@@ -21,6 +21,10 @@
           <span class="score-label">Time</span>
           <span class="score-value"><span id="time">30</span><small>s</small></span>
         </div>
+        <div class="score-card round-card" aria-label="Round 1 of 3">
+        <span class="score-label">Round</span>
+        <span class="score-value"><span id="round">1</span><small id="round-total">/3</small></span>
+        </div>
       </header>
 
       <section class="board" aria-label="Nine empty frog holes">
@@ -38,6 +42,24 @@
 
       <p class="hint" id="hint">The moles will appear here when the game starts.</p>
     </main>
+    <div class="setup" id="setup" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+      <div class="setup-board">
+        <p class="game-over-kicker">🐸 Get ready!</p>
+        <h2 id="setup-title">Set up your game</h2>
+        <fieldset><legend>Difficulty</legend>
+          <label><input type="radio" name="difficulty" value="easy" checked /> Easy</label>
+          <label><input type="radio" name="difficulty" value="normal" /> Normal</label>
+          <label><input type="radio" name="difficulty" value="hard" /> Hard</label>
+        </fieldset>
+        <label class="round-select" for="rounds">Rounds
+          <select id="rounds"><option value="1">1 round</option><option value="3" selected>3 rounds</option><option value="5">5 rounds</option></select>
+        </label>
+        <label class="round-select" for="round-time">Time per round
+          <select id="round-time"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option></select>
+        </label>
+        <button class="play-again start-game" id="start-game" type="button">Start Game</button>
+      </div>
+    </div>
     <div class="game-over" id="game-over" role="dialog" aria-modal="true" aria-labelledby="game-over-title" hidden>
       <div class="game-over-board">
         <p class="game-over-kicker">🐸 Great job!</p>

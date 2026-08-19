@@ -9,6 +9,12 @@ const finalScore = document.querySelector('#final-score');
 const playAgain = document.querySelector('#play-again');
 const leaderboardList = document.querySelector('#leaderboard-list');
 const comboBanner = document.querySelector('#combo-banner');
+const setup = document.querySelector('#setup');
+const startGameButton = document.querySelector('#start-game');
+const roundsElement = document.querySelector('#rounds');
+const roundTimeElement = document.querySelector('#round-time');
+const roundElement = document.querySelector('#round');
+const roundTotalElement = document.querySelector('#round-total');
 let savedScores = JSON.parse(localStorage.getItem('whack-a-mole-scores') || '[]');
 let activeHole = null;
 const specialHoles = new Set();
@@ -19,6 +25,11 @@ let gameActive = false;
 let frogTimer;
 let countdownTimer;
 let specialTimer;
+let currentRound = 1;
+let totalRounds = 3;
+let roundDuration = 30;
+let difficulty = 'easy';
+const difficultySettings = { easy: { frog: 1200, special: 6500 }, normal: { frog: 900, special: 5000 }, hard: { frog: 650, special: 3500 } };
 
 function renderLeaderboard() {
   leaderboardList.innerHTML = savedScores
@@ -108,11 +119,17 @@ function showSpecialCharacters() {
 function startGame() {
   score = 0;
   combo = 0;
-  timeLeft = 30;
+  timeLeft = Number(roundTimeElement.value);
+  currentRound = 1;
+  totalRounds = Number(roundsElement.value);
+  roundDuration = Number(roundTimeElement.value);
+  difficulty = document.querySelector('input[name="difficulty"]:checked').value;
   gameActive = true;
   scoreElement.textContent = score;
   scoreCard.setAttribute('aria-label', 'Score: 0');
   timeElement.textContent = timeLeft;
+  roundElement.textContent = currentRound;
+  roundTotalElement.textContent = `/${totalRounds}`;
   timerCard.setAttribute('aria-label', 'Time remaining: 30 seconds');
   hint.textContent = 'The moles will appear here when the game starts.';
   comboBanner.hidden = true;
@@ -121,14 +138,23 @@ function startGame() {
   activeHole = null;
   specialHoles.forEach((hole) => hole.classList.remove('special'));
   specialHoles.clear();
-  frogTimer = window.setInterval(showRandomFrog, 1000);
-  specialTimer = window.setInterval(showSpecialCharacters, 5000);
+  setup.hidden = true;
+  frogTimer = window.setInterval(showRandomFrog, difficultySettings[difficulty].frog);
+  specialTimer = window.setInterval(showSpecialCharacters, difficultySettings[difficulty].special);
   countdownTimer = window.setInterval(() => {
   timeLeft -= 1;
   timeElement.textContent = timeLeft;
   timerCard.setAttribute('aria-label', `Time remaining: ${timeLeft} seconds`);
 
   if (timeLeft === 0) {
+    if (currentRound < totalRounds) {
+      currentRound += 1;
+      timeLeft = roundDuration;
+      roundElement.textContent = currentRound;
+      timeElement.textContent = timeLeft;
+      hint.textContent = `Round ${currentRound} — keep going!`;
+      return;
+    }
     gameActive = false;
     window.clearInterval(frogTimer);
     window.clearInterval(countdownTimer);
@@ -146,6 +172,6 @@ function startGame() {
   }, 1000);
 }
 
-playAgain.addEventListener('click', startGame);
+startGameButton.addEventListener('click', startGame);
+playAgain.addEventListener('click', () => { gameOver.hidden = true; setup.hidden = false; });
 renderLeaderboard();
-startGame();
