@@ -9,8 +9,6 @@ const finalScore = document.querySelector('#final-score');
 const playAgain = document.querySelector('#play-again');
 const leaderboardList = document.querySelector('#leaderboard-list');
 const comboBanner = document.querySelector('#combo-banner');
-const frogSound = new Audio('https://cdn.freesound.org/previews/743/743135_7243693-lq.mp3');
-frogSound.volume = 0.7;
 let savedScores = JSON.parse(localStorage.getItem('whack-a-mole-scores') || '[]');
 let activeHole = null;
 const specialHoles = new Set();
@@ -36,8 +34,6 @@ holes.forEach((hole) => {
     if (!gameActive) return;
 
     if (specialHoles.has(hole)) {
-      frogSound.currentTime = 0;
-      frogSound.play().catch(() => {});
       score += 5;
       combo += 1;
       specialHoles.delete(hole);
@@ -53,8 +49,6 @@ holes.forEach((hole) => {
       return;
     }
 
-    frogSound.currentTime = 0;
-    frogSound.play().catch(() => {});
     score += 1;
     combo += 1;
     scoreElement.textContent = score;
