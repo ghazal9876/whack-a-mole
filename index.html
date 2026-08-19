@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Whack-a-Frog</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game" aria-labelledby="game-title">
+      <header class="game-header">
+        <div>
+          <p class="eyebrow">Ready when you are</p>
+          <h1 id="game-title">Whack-a-Frog</h1>
+        </div>
+        <div class="score-card" id="score-card" aria-label="Score: 0">
+          <span class="score-label">Score</span>
+          <span class="score-value" id="score">0</span>
+        </div>
+        <div class="score-card timer-card" aria-label="Time remaining: 30 seconds">
+          <span class="score-label">Time</span>
+          <span class="score-value"><span id="time">30</span><small>s</small></span>
+        </div>
+      </header>
+
+      <section class="board" aria-label="Nine empty frog holes">
+        <div class="hole" aria-hidden="true"></div>
+        <div class="hole" aria-hidden="true"></div>
+        <div class="hole" aria-hidden="true"></div>
+        <div class="hole" aria-hidden="true"></div>
+        <div class="hole" aria-hidden="true"></div>
+        <div class="hole" aria-hidden="true"></div>
+        <div class="hole" aria-hidden="true"></div>
+        <div class="hole" aria-hidden="true"></div>
+        <div class="hole" aria-hidden="true"></div>
+      </section>
+      <div class="combo-banner" id="combo-banner" aria-live="polite" hidden>COMBO!!!!<small>+1 BONUS POINT</small></div>
+
+      <p class="hint" id="hint">The moles will appear here when the game starts.</p>
+    </main>
+    <div class="game-over" id="game-over" role="dialog" aria-modal="true" aria-labelledby="game-over-title" hidden>
+      <div class="game-over-board">
+        <p class="game-over-kicker">🐸 Great job!</p>
+        <h2 id="game-over-title">TIME’S UP!</h2>
+        <p class="final-label">Your final score</p>
+        <p class="final-score" id="final-score">0</p>
+        <div class="leaderboard">
+          <h3>Leaderboard</h3>
+          <ol id="leaderboard-list"></ol>
+        </div>
+        <button class="play-again" id="play-again" type="button">Play Again</button>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
