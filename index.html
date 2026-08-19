@@ -60,6 +60,11 @@
         <button class="play-again start-game" id="start-game" type="button">Start Game</button>
       </div>
     </div>
+    <div class="round-transition" id="round-transition" aria-live="assertive" hidden>
+      <p id="transition-message">Round finished!</p>
+      <strong id="transition-countdown">3</strong>
+      <span>Next round</span>
+    </div>
     <div class="game-over" id="game-over" role="dialog" aria-modal="true" aria-labelledby="game-over-title" hidden>
       <div class="game-over-board">
         <p class="game-over-kicker">🐸 Great job!</p>

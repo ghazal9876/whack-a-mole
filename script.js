@@ -15,6 +15,9 @@ const roundsElement = document.querySelector('#rounds');
 const roundTimeElement = document.querySelector('#round-time');
 const roundElement = document.querySelector('#round');
 const roundTotalElement = document.querySelector('#round-total');
+const roundTransition = document.querySelector('#round-transition');
+const transitionMessage = document.querySelector('#transition-message');
+const transitionCountdown = document.querySelector('#transition-countdown');
 let savedScores = JSON.parse(localStorage.getItem('whack-a-mole-scores') || '[]');
 let activeHole = null;
 const specialHoles = new Set();
@@ -25,6 +28,7 @@ let gameActive = false;
 let frogTimer;
 let countdownTimer;
 let specialTimer;
+let transitionTimer;
 let currentRound = 1;
 let totalRounds = 3;
 let roundDuration = 30;
@@ -133,6 +137,7 @@ function startGame() {
   timerCard.setAttribute('aria-label', 'Time remaining: 30 seconds');
   hint.textContent = 'The moles will appear here when the game starts.';
   comboBanner.hidden = true;
+  roundTransition.hidden = true;
   gameOver.hidden = true;
   activeHole?.classList.remove('active');
   activeHole = null;
@@ -142,17 +147,39 @@ function startGame() {
   frogTimer = window.setInterval(showRandomFrog, difficultySettings[difficulty].frog);
   specialTimer = window.setInterval(showSpecialCharacters, difficultySettings[difficulty].special);
   countdownTimer = window.setInterval(() => {
+  if (!gameActive) return;
   timeLeft -= 1;
   timeElement.textContent = timeLeft;
   timerCard.setAttribute('aria-label', `Time remaining: ${timeLeft} seconds`);
 
   if (timeLeft === 0) {
     if (currentRound < totalRounds) {
+      gameActive = false;
+      window.clearInterval(transitionTimer);
       currentRound += 1;
-      timeLeft = roundDuration;
       roundElement.textContent = currentRound;
-      timeElement.textContent = timeLeft;
-      hint.textContent = `Round ${currentRound} — keep going!`;
+      hint.textContent = `Round ${currentRound - 1} finished!`;
+      transitionMessage.textContent = `Round ${currentRound - 1} finished!`;
+      transitionCountdown.textContent = '3';
+      roundTransition.hidden = false;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(new SpeechSynthesisUtterance(`Round ${currentRound - 1} finished`));
+      }
+      let countdown = 3;
+      transitionTimer = window.setInterval(() => {
+        countdown -= 1;
+        transitionCountdown.textContent = countdown;
+        if (countdown === 0) {
+          window.clearInterval(transitionTimer);
+          timeLeft = roundDuration;
+          timeElement.textContent = timeLeft;
+          timerCard.setAttribute('aria-label', `Time remaining: ${timeLeft} seconds`);
+          hint.textContent = `Round ${currentRound} — keep going!`;
+          roundTransition.hidden = true;
+          gameActive = true;
+        }
+      }, 1000);
       return;
     }
     gameActive = false;

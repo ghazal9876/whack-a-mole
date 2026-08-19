@@ -30,6 +30,11 @@ body {
 .game-over[hidden] { display: none; }
 .setup { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; padding: 24px; background: rgba(10, 19, 15, .78); }
 .setup[hidden] { display: none; }
+.round-transition { position: fixed; inset: 0; z-index: 4; display: grid; place-content: center; gap: 2px; background: rgba(10, 19, 15, .82); text-align: center; }
+.round-transition[hidden] { display: none; }
+.round-transition p { margin: 0; color: #f3bd56; font-size: 1.6rem; font-weight: 700; }
+.round-transition strong { color: #fff8df; font-size: 6rem; line-height: .95; }
+.round-transition span { color: #a5bd9f; font-size: 1.1rem; text-transform: uppercase; letter-spacing: .12em; }
 .setup-board { width: min(100%, 390px); padding: 30px 28px 34px; border: 4px solid #f3bd56; border-radius: 28px; background: #20362c; box-shadow: 0 12px 0 #102019, inset 0 2px 0 #557b5d; text-align: center; }
 .setup h2 { margin: 0 0 22px; font-size: 2.25rem; line-height: 1; }
 .setup fieldset { display: grid; gap: 9px; margin: 0; padding: 0; border: 0; text-align: left; }
