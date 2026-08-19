@@ -26,6 +26,7 @@ let combo = 0;
 let timeLeft = 30;
 let gameActive = false;
 let frogTimer;
+let frogHideTimer;
 let countdownTimer;
 let specialTimer;
 let transitionTimer;
@@ -38,7 +39,7 @@ const difficultySettings = { easy: { frog: 1200, special: 6500 }, normal: { frog
 function renderLeaderboard() {
   leaderboardList.innerHTML = savedScores
     .sort((a, b) => b - a)
-    .slice(0, 10)
+    .slice(0, 5)
     .map((savedScore) => `<li>${savedScore} point${savedScore === 1 ? '' : 's'}</li>`)
     .join('');
 }
@@ -90,12 +91,14 @@ function checkCombo() {
 
 function showRandomFrog() {
   if (!gameActive) return;
+  if (specialHoles.size > 0) return;
+  window.clearTimeout(frogHideTimer);
   if (activeHole) activeHole.classList.remove('active');
 
   activeHole = holes[Math.floor(Math.random() * holes.length)];
   activeHole.classList.add('active');
 
-  window.setTimeout(() => {
+  frogHideTimer = window.setTimeout(() => {
     activeHole?.classList.remove('active');
     activeHole = null;
   }, 700);
@@ -104,6 +107,7 @@ function showRandomFrog() {
 function showSpecialCharacters() {
   if (!gameActive) return;
 
+  window.clearTimeout(frogHideTimer);
   if (activeHole) {
     activeHole.classList.remove('active');
     activeHole = null;
